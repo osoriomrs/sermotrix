@@ -1,0 +1,42 @@
+[
+  {
+    "id_vehiculo_mysql": 1,
+    "asunto": "Testigo motor intermitente",
+    "descripcion": "El vehiculo pierde potencia al acelerar en frio y registra fallos de mezcla.",
+    "prioridad": "Alta",
+    "estado": "En proceso",
+    "metadatos_tecnicos": {
+      "version_ecu": "TDE-19.4",
+      "codigo_error": "P0171",
+      "ultimo_reinicio": "2026-05-18T08:30:00.000Z",
+      "rpm_fallo": 2100
+    },
+    "fecha_creacion": "2026-05-19T10:00:00.000Z"
+  },
+  {
+    "id_vehiculo_mysql": 2,
+    "asunto": "Vibracion en frenada",
+    "descripcion": "La furgoneta vibra al frenar desde velocidades superiores a 80 km/h.",
+    "prioridad": "Media",
+    "estado": "Abierto",
+    "metadatos_tecnicos": {
+      "kilometraje": 94200,
+      "temperatura_discos": "alta",
+      "prueba_carretera": true
+    },
+    "fecha_creacion": "2026-05-20T12:20:00.000Z"
+  },
+  {
+    "id_vehiculo_mysql": 4,
+    "asunto": "Revision bateria auxiliar",
+    "descripcion": "Chequeo preventivo tras alerta de bajo voltaje en arranque.",
+    "prioridad": "Baja",
+    "estado": "Cerrado",
+    "metadatos_tecnicos": {
+      "voltaje_reposo": 12.4,
+      "voltaje_arranque": 10.8,
+      "recomendacion": "vigilar en proxima revision"
+    },
+    "fecha_creacion": "2026-05-21T09:45:00.000Z"
+  }
+]
