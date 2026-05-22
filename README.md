@@ -85,4 +85,5 @@ Anadir al README final capturas reales de:
 
 ## Despliegue
 
-URL Vercel: 
+URL Vercel: https://sermotrix.vercel.app/ (Da error connect ECONNREFUSED 127.0.0.1:3306 )
+LocalHost: http://localhost:3001
