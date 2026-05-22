@@ -1,6 +1,6 @@
 # Sermotrix
 
-Sermotrix es una aplicacion full-stack para gestionar un taller mecanico: clientes, vehiculos, piezas, reparaciones y diagnosticos tecnicos. Usa MySQL para los datos relacionales con integridad referencial y MongoDB para diagnosticos con metadatos flexibles.
+Sermotrix es una aplicacion full-stack para gestionar un taller mecanico: clientes, vehiculos, piezas, reparaciones y diagnosticos tecnicos. Usa MySQL para los datos relacionales como clientes, vehículos, piezas y reparaciones y MongoDB para diagnosticos con metadatos flexibles.
 
 ## Tecnologias
 
@@ -13,52 +13,16 @@ Sermotrix es una aplicacion full-stack para gestionar un taller mecanico: client
 
 1. Instalar dependencias: `npm install`
 2. Crear `.env` a partir de `.env.example`
-3. Cargar MySQL con `data/mysql-sermotrix.sql`
-4. Importar `data/mongo-diagnosticos.json` en la coleccion `diagnosticos`
-5. Ejecutar: `npm run dev`
+3. En data tenemos el JSON de los diagnósticos y el SQL para los datos relacionales
+4. Ejecutar: `npm run dev`
 
 ## Diagrama relacional MySQL
 
-```mermaid
-erDiagram
-  CLIENTES ||--o{ VEHICULOS : posee
-  VEHICULOS ||--o{ REPARACIONES : recibe
-  PIEZAS ||--o{ REPARACIONES : utiliza
-
-  CLIENTES {
-    int id PK
-    varchar nombre
-    varchar email UK
-    varchar telefono
-    enum tipo
-  }
-  VEHICULOS {
-    int id PK
-    int id_cliente FK
-    varchar marca
-    varchar modelo
-    varchar matricula UK
-    int anio
-    enum estado
-  }
-  PIEZAS {
-    int id PK
-    varchar nombre
-    varchar referencia UK
-    int stock
-    decimal precio
-  }
-  REPARACIONES {
-    int id PK
-    int id_vehiculo FK
-    int id_pieza FK
-    text descripcion
-    decimal horas
-    enum estado
-  }
-```
+[Ver Modelo Relacional](capturas/modeloRelacional.png)
 
 ## Coleccion MongoDB
+[Ver Colección Mongo](capturas/collectionsMongo.png)
+[Ver Diagnostico Mongo](capturas/diagnosticosMongo.png)
 
 ```json
 {
@@ -76,8 +40,6 @@ erDiagram
   "fecha_creacion": "ISODate"
 }
 ```
-
-MongoDB se usa porque los diagnosticos pueden recibir metadatos tecnicos variables segun el vehiculo, la herramienta OBD, el error detectado o la prueba realizada. Ese esquema flexible no encaja tan bien en columnas fijas.
 
 ## Rutas de la aplicacion
 
@@ -104,18 +66,23 @@ MongoDB se usa porque los diagnosticos pueden recibir metadatos tecnicos variabl
 - `/api/diagnosticos` y `/api/diagnosticos/[id]`
 - `/api/stats`
 
-## Capturas para la entrega
+## Capturas SQL
 
 Anadir al README final capturas reales de:
 
-- Tabla `clientes` en MySQL Workbench.
-- Tabla `vehiculos` en MySQL Workbench.
-- Tabla `piezas` en MySQL Workbench.
-- Tabla `reparaciones` en MySQL Workbench.
-- Coleccion `diagnosticos` en MongoDB Compass.
+- Tabla `clientes`
+[Ver Clientes](capturas/clientesSQL.png)
+
+- Tabla `vehiculos`
+[Ver Clientes](capturas/vehiculosSQL.png)
+
+- Tabla `reparaciones`
+[Ver Reparaciones](capturas/reparacionesSQL.png)
+
+- Tabla `piezas`
+[Ver Piezas](capturas/piezasSQL.png)
+
 
 ## Despliegue
 
-La app esta preparada para Vercel. Hay que configurar en el panel las variables `MYSQL_HOST`, `MYSQL_PORT`, `MYSQL_DATABASE`, `MYSQL_USER`, `MYSQL_PASSWORD` y `MONGODB_URI`.
-
-URL Vercel: pendiente de completar tras el despliegue.
+URL Vercel: 
